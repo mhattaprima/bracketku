@@ -6,9 +6,12 @@ use App\Contracts\Repositories\MatchRepositoryInterface;
 use App\Contracts\Repositories\ParticipantRepositoryInterface;
 use App\Contracts\Repositories\TournamentReadRepositoryInterface;
 use App\Contracts\Repositories\TournamentWriteRepositoryInterface;
+use App\Models\Tournament;
+use App\Policies\TournamentPolicy;
 use App\Repositories\EloquentMatchRepository;
 use App\Repositories\EloquentParticipantRepository;
 use App\Repositories\EloquentTournamentRepository;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +32,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(Tournament::class, TournamentPolicy::class);
     }
 }
