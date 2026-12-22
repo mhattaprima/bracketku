@@ -14,6 +14,11 @@ class EloquentParticipantRepository implements ParticipantRepositoryInterface
         return $tournament->participants()->get();
     }
 
+    public function findById(int $id): ?Participant
+    {
+        return Participant::query()->find($id);
+    }
+
     public function countByTournament(Tournament $tournament): int
     {
         return $tournament->participants()->count();

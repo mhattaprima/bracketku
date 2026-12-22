@@ -16,6 +16,11 @@ interface ParticipantRepositoryInterface
     public function listByTournament(Tournament $tournament): Collection;
 
     /**
+     * Find a participant by primary key.
+     */
+    public function findById(int $id): ?Participant;
+
+    /**
      * Count registered participants in a tournament.
      */
     public function countByTournament(Tournament $tournament): int;

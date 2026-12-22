@@ -45,6 +45,12 @@ class TournamentPolicy
             && $tournament->status === TournamentStatus::Draft;
     }
 
+    public function resetBracket(User $user, Tournament $tournament): bool
+    {
+        return $this->owns($user, $tournament)
+            && $tournament->status !== TournamentStatus::Draft;
+    }
+
     public function submitScore(User $user, Tournament $tournament): bool
     {
         return $this->owns($user, $tournament)

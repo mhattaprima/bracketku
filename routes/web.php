@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BracketController;
+use App\Http\Controllers\MatchController;
+use App\Http\Controllers\ParticipantController;
+use App\Http\Controllers\TournamentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,7 +20,24 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [TournamentController::class, 'index'])->name('dashboard');
+
+    Route::resource('tournaments', TournamentController::class)->except(['index']);
+
+    Route::post('/tournaments/{tournament}/participants', [ParticipantController::class, 'store'])
+        ->name('tournaments.participants.store');
+    Route::put('/tournaments/{tournament}/participants/{participant}', [ParticipantController::class, 'update'])
+        ->name('tournaments.participants.update');
+    Route::delete('/tournaments/{tournament}/participants/{participant}', [ParticipantController::class, 'destroy'])
+        ->name('tournaments.participants.destroy');
+    Route::post('/tournaments/{tournament}/participants/shuffle', [ParticipantController::class, 'shuffle'])
+        ->name('tournaments.participants.shuffle');
+
+    Route::post('/tournaments/{tournament}/bracket/generate', [BracketController::class, 'generate'])
+        ->name('tournaments.bracket.generate');
+    Route::post('/tournaments/{tournament}/bracket/reset', [BracketController::class, 'reset'])
+        ->name('tournaments.bracket.reset');
+
+    Route::post('/tournaments/{tournament}/matches/{match}/result', [MatchController::class, 'submit'])
+        ->name('tournaments.matches.submit');
 });
