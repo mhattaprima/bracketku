@@ -35,7 +35,7 @@ app/
 ## Roadmap Tahapan
 
 - [x] **Tahap 1:** Kerangka proyek Laravel 13, konfigurasi MySQL & struktur folder SOLID
-- [ ] **Tahap 2:** Migration database (`tournaments`, `participants`, `matches`)
+- [x] **Tahap 2:** Migration database (`tournaments`, `participants`, `matches`)
 - [ ] **Tahap 3:** Eloquent Models, relasi & demo seeders
 - [ ] **Tahap 4:** Contracts/Interfaces, Repositories & Service Provider bindings (SOLID)
 - [ ] **Tahap 5:** Auth panitia & `TournamentPolicy`
