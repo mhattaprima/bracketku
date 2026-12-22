@@ -8,6 +8,7 @@ use App\Enums\TournamentFormat;
 use App\Http\Requests\Tournament\StoreTournamentRequest;
 use App\Http\Requests\Tournament\UpdateTournamentRequest;
 use App\Models\Tournament;
+use App\Services\RoundLabelFormatter;
 use App\Services\TournamentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,15 +48,19 @@ class TournamentController extends Controller
             ->with('status', 'Turnamen berhasil dibuat. Silakan tambahkan peserta.');
     }
 
-    public function show(Tournament $tournament): View
+    public function show(Tournament $tournament, RoundLabelFormatter $roundLabels): View
     {
         Gate::authorize('update', $tournament);
 
         $details = $this->tournamentReader->findByIdWithDetails($tournament->id) ?? $tournament;
+        $rounds = $details->matches->groupBy('round')->sortKeys();
+        $totalRounds = (int) ($rounds->keys()->max() ?? 0);
 
         return view('tournaments.show', [
             'tournament' => $details,
-            'rounds' => $details->matches->groupBy('round')->sortKeys(),
+            'rounds' => $rounds,
+            'totalRounds' => $totalRounds,
+            'roundLabels' => $roundLabels,
             'seedingModes' => SeedingMode::cases(),
         ]);
     }

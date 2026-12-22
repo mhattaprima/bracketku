@@ -4,12 +4,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BracketController;
 use App\Http\Controllers\MatchController;
 use App\Http\Controllers\ParticipantController;
+use App\Http\Controllers\PublicTournamentController;
 use App\Http\Controllers\TournamentController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [PublicTournamentController::class, 'index'])->name('home');
+Route::get('/t/{slug}', [PublicTournamentController::class, 'show'])->name('public.tournaments.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
