@@ -39,7 +39,7 @@ app/
 - [x] **Tahap 2:** Migration database (`tournaments`, `participants`, `matches`)
 - [x] **Tahap 3:** Eloquent Models, relasi & demo seeders
 - [x] **Tahap 4:** Contracts/Interfaces, Repositories & Service Provider bindings (SOLID)
-- [ ] **Tahap 5:** Auth panitia & `TournamentPolicy`
+- [x] **Tahap 5:** Auth panitia & `TournamentPolicy`
 - [ ] **Tahap 6:** Engine `BracketGeneratorService` + strategi Single Elimination (`BYE`) & Seeding
 - [ ] **Tahap 7:** CRUD turnamen, manajemen peserta & input skor + promosi pemenang
 - [ ] **Tahap 8:** UI responsif bagan bracket, modal skor (JS) & halaman publik `/t/{slug}`
