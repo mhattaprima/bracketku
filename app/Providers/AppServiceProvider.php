@@ -2,6 +2,13 @@
 
 namespace App\Providers;
 
+use App\Contracts\Repositories\MatchRepositoryInterface;
+use App\Contracts\Repositories\ParticipantRepositoryInterface;
+use App\Contracts\Repositories\TournamentReadRepositoryInterface;
+use App\Contracts\Repositories\TournamentWriteRepositoryInterface;
+use App\Repositories\EloquentMatchRepository;
+use App\Repositories\EloquentParticipantRepository;
+use App\Repositories\EloquentTournamentRepository;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +18,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(TournamentReadRepositoryInterface::class, EloquentTournamentRepository::class);
+        $this->app->bind(TournamentWriteRepositoryInterface::class, EloquentTournamentRepository::class);
+        $this->app->bind(ParticipantRepositoryInterface::class, EloquentParticipantRepository::class);
+        $this->app->bind(MatchRepositoryInterface::class, EloquentMatchRepository::class);
     }
 
     /**
