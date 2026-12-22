@@ -43,7 +43,7 @@ app/
 - [x] **Tahap 6:** Engine `BracketGeneratorService` + strategi Single Elimination (`BYE`) & Seeding
 - [x] **Tahap 7:** CRUD turnamen, manajemen peserta & input skor + promosi pemenang
 - [x] **Tahap 8:** UI responsif bagan bracket, modal skor (JS) & halaman publik `/t/{slug}`
-- [ ] **Tahap 9:** Public read-only JSON API (`/api/tournaments/...`)
+- [x] **Tahap 9:** Public read-only JSON API (`/api/tournaments/...`)
 - [ ] **Tahap 10:** Unit & Feature tests + GitHub Actions CI + final dokumentasi
 
 ## Instalasi Lokal (Draft Awal)
