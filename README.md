@@ -19,6 +19,7 @@ app/
 ├── Contracts/
 │   ├── Repositories/     # ISP & DIP: kontrak akses data terpisah (Read/Write/Match/Participant)
 │   └── Strategies/       # OCP & LSP: kontrak generator bracket & urutan seeding
+├── Enums/                # Backed Enums (TournamentFormat, TournamentStatus, SeedingMode, MatchStatus)
 ├── Http/
 │   ├── Controllers/      # Adapter HTTP tipis
 │   ├── Requests/         # SRP: validasi input
@@ -36,7 +37,7 @@ app/
 
 - [x] **Tahap 1:** Kerangka proyek Laravel 13, konfigurasi MySQL & struktur folder SOLID
 - [x] **Tahap 2:** Migration database (`tournaments`, `participants`, `matches`)
-- [ ] **Tahap 3:** Eloquent Models, relasi & demo seeders
+- [x] **Tahap 3:** Eloquent Models, relasi & demo seeders
 - [ ] **Tahap 4:** Contracts/Interfaces, Repositories & Service Provider bindings (SOLID)
 - [ ] **Tahap 5:** Auth panitia & `TournamentPolicy`
 - [ ] **Tahap 6:** Engine `BracketGeneratorService` + strategi Single Elimination (`BYE`) & Seeding
